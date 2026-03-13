@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A conversation session containing messages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "lastUpdated": { "type": "number" },
+        "folderId": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "lastUpdated"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message within a chat session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model", "system"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "type": { "type": "string", "enum": ["text", "image", "error"] },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "sessionId", "role", "content", "timestamp"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "A folder to organize chat sessions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "name", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/sessions/{sessionId}": {
+      "schema": "ChatSession",
+      "description": "User chat sessions"
+    },
+    "/sessions/{sessionId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a session"
+    },
+    "/folders/{folderId}": {
+      "schema": "Folder",
+      "description": "User folders"
+    }
+  }
+}

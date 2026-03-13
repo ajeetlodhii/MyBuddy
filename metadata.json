@@ -1,0 +1,7 @@
+{
+  "name": "Copy of MyBuddy",
+  "description": "An advanced AI companion powered by Gemini, featuring real-time chat, image generation, and web search grounding.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
